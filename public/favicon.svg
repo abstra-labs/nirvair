@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <rect width="48" height="48" rx="12" fill="#0B1F3A"/>
+  <!-- Rising Sun / North Star -->
+  <circle cx="33" cy="14" r="4" fill="#F59E0B"/>
+  <!-- Mountain Peak -->
+  <path d="M10 36L24 14L38 36H10Z" fill="#1E4E79"/>
+  <path d="M24 14L31 25L26 23L24 27L21 23L17 25L24 14Z" fill="#DCE8F5" fill-opacity="0.9"/>
+  <!-- Winding Road -->
+  <path d="M21 36C22 32 27 31 25 27" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+  <!-- Foreground Pine Tree -->
+  <path d="M15 38V34H11L15 28H12L15.5 22H13L16.5 16L20 22H17.5L21 28H18L22 34H18V38H15Z" fill="#38BDF8"/>
+</svg>

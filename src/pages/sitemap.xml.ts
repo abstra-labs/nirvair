@@ -5,7 +5,7 @@ const site = 'https://nirvair.abstra.in';
 const today = '2026-12-05';
 
 export const GET: APIRoute = () => {
-  const staticPages = ['', '/routes', '/experiences', '/stories', '/guides'];
+  const staticPages = ['', '/routes', '/experiences', '/stories', '/guides', '/contact'];
 
   const urls = [
     ...staticPages.map(

@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+
+const whatsappNumber = '919906336494';
+
+const contactFaqs = [
+  {
+    q: 'Can I speak directly with Jagmeet Singh before finalizing my trip?',
+    a: 'Yes! Call +91 9906336494 or message on WhatsApp and Jagmeet will personally help you plan your route, stops, and pace.',
+  },
+  {
+    q: 'Where is the Nirvair Tour & Travels office located in Jammu?',
+    a: 'You can visit us at Shop No. S-39, Trikuta Shopping Complex, B.C. Road, Jammu - 180001.',
+  },
+];
+---
+
+<Layout
+  title="Contact Us & About | Nirvair Tour & Travels Jammu"
+  description="Meet Jagmeet Singh (10+ years guiding journeys across Jammu, Kashmir, Himachal & Punjab) and contact Nirvair Tour & Travels in Jammu."
+>
+  <Navbar />
+  <main class="pt-28 pb-12">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">About &amp; Contact</span>
+        <h1 class="font-display mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Meet Jagmeet Singh
+        </h1>
+      </div>
+
+      <!-- Humble About Card -->
+      <div class="mt-8 rounded-2xl border border-slate-200/90 border-l-4 border-l-[#0F2942] bg-white/95 p-7 shadow-sm sm:p-10">
+        <p class="text-base leading-relaxed text-slate-700">
+          Born and raised in Jammu, <strong>Jagmeet Singh</strong> has spent over 10 years on the road — not just arranging journeys, but personally guiding families, pilgrims, and friend groups across Jammu, Kashmir, Himachal, and Punjab.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-slate-700">
+          From quiet mountain tea points and clean, authentic food stops to trusted local contacts in every valley, he believes good travel is simple: honest advice, safe roads, and treating every guest like family.
+        </p>
+      </div>
+
+      <!-- Direct Contact & Office Details -->
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm">
+          <h2 class="font-display text-xl font-bold text-slate-900">Direct Call &amp; WhatsApp</h2>
+          <p class="mt-2 text-sm text-slate-600">
+            Share your starting city, group size, and dates — we’ll guide you personally.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hi Jagmeet ji, I would like to plan a trip with Nirvair Tour & Travels.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white hover:bg-[#166534]"
+            >
+              WhatsApp 99063 36494
+            </a>
+            <a
+              href="tel:+917006445521"
+              class="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50"
+            >
+              Call 70064 45521
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-sm">
+          <h2 class="font-display text-xl font-bold text-slate-900">Jammu Office</h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            Shop No. S-39, Trikuta Shopping Complex,<br />
+            B.C. Road, Jammu - 180001,<br />
+            Jammu &amp; Kashmir, India
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <FaqSection title="Contact & Planning FAQs" faqs={contactFaqs} />
+  </main>
+  <Footer />
+</Layout>
