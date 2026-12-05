@@ -1,0 +1,84 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+
+const whatsappNumber = '919906336494';
+
+const dailyRoutes = [
+  {
+    route: 'Jammu ↔ Delhi',
+    time: '~10–11 hrs',
+    idealFor: 'Solo, Families & Business',
+    summary: 'Comfortable daily departures between Jammu and New Delhi / NCR with clean highway food halts.',
+  },
+  {
+    route: 'Jammu ↔ Chandigarh',
+    time: '~6–7 hrs',
+    idealFor: 'Students, Families & Medical',
+    summary: 'Punctual daily connectivity to Chandigarh, Mohali, and Panchkula — zero last-minute hassles.',
+  },
+  {
+    route: 'Jammu ↔ Amritsar',
+    time: '~3.5–4 hrs',
+    idealFor: 'Pilgrimage & Weekend Trips',
+    summary: 'Quick, comfortable trips to Golden Temple, Wagah Border, and Amritsar Airport.',
+  },
+];
+
+const routeFaqs = [
+  {
+    q: 'What time do daily departures leave from Jammu to Delhi, Chandigarh, and Amritsar?',
+    a: 'We operate both morning and evening departures daily. Message us on WhatsApp at +91 9906336494 with your preferred timing and we will confirm availability.',
+  },
+  {
+    q: 'Can I book a single seat or do I need to book for a full group?',
+    a: 'You can book for 1 person, a family, or an entire group. We accommodate solo travellers as well as private group bookings.',
+  },
+];
+---
+
+<Layout title="Daily Routes | Nirvair Tour & Travels Jammu">
+  <Navbar />
+  <main class="pt-28 pb-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Daily Express Service</span>
+        <h1 class="font-display mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Daily Departures from Jammu
+        </h1>
+        <p class="mt-4 text-base text-slate-600">
+          Reliable daily connectivity to Delhi, Chandigarh, and Amritsar. Travel solo, with family, or as a group.
+        </p>
+      </div>
+
+      <div class="mt-10 space-y-4">
+        {dailyRoutes.map((item) => (
+          <article class="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
+            <div class="max-w-xl">
+              <div class="flex items-center gap-3">
+                <span class="rounded-md bg-sky-50 px-2.5 py-1 text-xs font-bold text-[#0F2942]">Daily</span>
+                <span class="text-xs font-semibold text-slate-500">{item.time} • {item.idealFor}</span>
+              </div>
+              <h2 class="font-display mt-2.5 text-2xl font-bold text-slate-900">{item.route}</h2>
+              <p class="mt-1.5 text-sm leading-relaxed text-slate-600">{item.summary}</p>
+            </div>
+
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi Nirvair Tour & Travels, I want to book the ${item.route} daily service.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex shrink-0 items-center justify-center rounded-full bg-[#15803D] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#166534]"
+            >
+              Book on WhatsApp
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <FaqSection title="Daily Route FAQs" faqs={routeFaqs} />
+  </main>
+  <Footer />
+</Layout>

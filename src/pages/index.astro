@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+
+const pillars = [
+  {
+    num: '01',
+    title: 'Mountain-Trained Safety',
+    desc: 'Experienced hill drivers who know every curve of Kashmir, Leh, and Himachal — so your family travels with complete peace of mind.',
+  },
+  {
+    num: '02',
+    title: 'Fun at Your Group’s Pace',
+    desc: 'Stop for hot chai, local dhabas, and scenic photos whenever you want. We plan around your group size, from couples to 30+ people.',
+  },
+  {
+    num: '03',
+    title: 'Rooted in Jammu',
+    desc: 'Visit us at Trikuta Shopping Complex, B.C. Road, or reach us 24/7 on WhatsApp. Real people, honest pricing, zero surprises.',
+  },
+];
+
+const exploreCards = [
+  {
+    tag: 'Daily Express',
+    title: 'Daily Routes',
+    desc: 'Punctual daily departures from Jammu to Delhi, Chandigarh, and Amritsar.',
+    href: '/routes',
+    cta: 'View Daily Routes',
+  },
+  {
+    tag: 'Custom Tours',
+    title: 'Mountain Experiences',
+    desc: 'Curated journeys to Kashmir, Leh-Ladakh, and Himachal for families & friend groups.',
+    href: '/experiences',
+    cta: 'Explore Mountain Tours',
+  },
+  {
+    tag: 'Real Voices',
+    title: 'Customer Stories',
+    desc: 'Listen to prior travellers share their real experiences on the road with us.',
+    href: '/stories',
+    cta: 'Listen to Stories',
+  },
+];
+---
+
+<Layout>
+  <Navbar lightText={true} />
+  <main>
+    <Hero />
+
+    <!-- Safety & Fun Pillars (Editorial Strip) -->
+    <section class="py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div data-reveal class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Why Travel With Us</span>
+          <h2 class="font-display mt-1.5 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Built Around Safety, Comfort &amp; Good Memories
+          </h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {pillars.map((p, idx) => (
+            <div
+              data-reveal
+              style={`transition-delay: ${idx * 70}ms`}
+              class="rounded-2xl border-l-4 border-l-[#0F2942] border border-slate-200/80 bg-white/90 p-6 shadow-sm"
+            >
+              <span class="font-display text-xs font-bold tracking-widest text-[#E05A2B]">{p.num}</span>
+              <h3 class="font-display mt-2 text-lg font-bold text-slate-900">{p.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Travel-Pass Navigation -->
+    <section class="mx-auto max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
+      <div data-reveal class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Explore Further</span>
+        <h2 class="font-display mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
+          Where Would You Like to Go?
+        </h2>
+      </div>
+
+      <div class="grid gap-5 md:grid-cols-3">
+        {exploreCards.map((card, idx) => (
+          <a
+            href={card.href}
+            data-reveal
+            style={`transition-delay: ${idx * 70}ms`}
+            class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F2942]/40 hover:shadow-md"
+          >
+            <div>
+              <span class="inline-block rounded-md bg-sky-50 px-2.5 py-1 text-[11px] font-semibold text-[#0F2942]">
+                {card.tag}
+              </span>
+              <h3 class="font-display mt-3.5 text-xl font-bold text-slate-900">{card.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{card.desc}</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#0F2942] group-hover:text-[#E05A2B]">
+              {card.cta}
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <FaqSection />
+  </main>
+  <Footer />
+</Layout>

@@ -1,0 +1,108 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+
+const whatsappNumber = '919906336494';
+
+const experiences = [
+  {
+    title: 'Kashmir Valley Escape',
+    subtitle: 'Srinagar • Gulmarg • Pahalgam • Sonamarg',
+    groupSize: 'Couples, Families (4–8) & Groups (10+)',
+    highlight: 'Houseboats, Gondola rides, Shikara sunsets, and authentic Wazwan food stops.',
+    accent: 'border-l-[#0F2942]',
+  },
+  {
+    title: 'Leh–Ladakh Expedition',
+    subtitle: 'Zoji La • Kargil • Leh • Pangong • Nubra',
+    groupSize: 'Friends (6–15) & Adventure Groups',
+    highlight: 'High-altitude passes, monasteries, Nubra sand dunes & Pangong Lake.',
+    accent: 'border-l-[#1D4ED8]',
+  },
+  {
+    title: 'Himachal Mountain Trail',
+    subtitle: 'Manali • Dharamshala • Dalhousie • Shimla',
+    groupSize: 'Families, Corporate & College Groups',
+    highlight: 'Pine valleys, café streets, snow points & scenic hill-station stays.',
+    accent: 'border-l-[#E05A2B]',
+  },
+  {
+    title: 'Patnitop, Sanasar & Nathatop',
+    subtitle: 'Jammu • Kud • Patnitop • Sanasar • Nathatop',
+    groupSize: 'Weekend Families & Quick Group Getaways',
+    highlight: 'Lush pine meadows, paragliding in Sanasar, fresh Kud Patisa & crisp mountain air just 3 hours from Jammu.',
+    accent: 'border-l-[#0F2942]',
+  },
+  {
+    title: 'Katra, Vaishno Devi & Shiv Khori',
+    subtitle: 'Jammu • Katra • Banganga • Shiv Khori • Reasi',
+    groupSize: 'Pilgrimage Families & Senior-Friendly Groups',
+    highlight: 'Smooth, punctual transfers from Jammu, Pathankot, or Amritsar with comfortable family pacing.',
+    accent: 'border-l-[#1D4ED8]',
+  },
+  {
+    title: 'Bhaderwah & Mini Kashmir',
+    subtitle: 'Jammu • Patnitop • Doda • Bhaderwah • Jai Valley',
+    groupSize: 'Offbeat Explorers & Nature Lovers',
+    highlight: 'Untouched cedar forests, Jai Valley meadows, and peaceful mountain hospitality.',
+    accent: 'border-l-[#E05A2B]',
+  },
+];
+
+const experienceFaqs = [
+  {
+    q: 'Can we customize the itinerary and stops for Kashmir, Leh, or Himachal?',
+    a: 'Yes! Every mountain tour is planned around your group’s pace, interests, and preferred stops for food, photography, and sightseeing.',
+  },
+  {
+    q: 'Are your drivers experienced with high-altitude mountain roads like Zoji La and Leh?',
+    a: 'Absolutely. Our drivers are mountain-trained locals who know Kashmir, Ladakh, and Himachal routes thoroughly, prioritizing your family’s safety.',
+  },
+];
+---
+
+<Layout title="Mountain Experiences | Nirvair Tour & Travels Jammu">
+  <Navbar />
+  <main class="pt-28 pb-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Special Tour Packages</span>
+        <h1 class="font-display mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Mountain Journeys Crafted Around Your Group
+        </h1>
+        <p class="mt-4 text-base text-slate-600">
+          Tell us how many people are travelling and what kind of pace you want — we handle the route, scenic stops, and safety.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {experiences.map((exp) => (
+          <article class={`flex flex-col justify-between rounded-2xl border border-slate-200/90 border-l-4 ${exp.accent} bg-white p-7 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md`}>
+            <div>
+              <span class="inline-block rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-[#0F2942]">
+                {exp.groupSize}
+              </span>
+              <h2 class="font-display mt-4 text-2xl font-bold text-slate-900">{exp.title}</h2>
+              <p class="mt-1 text-xs font-semibold tracking-wider text-slate-500 uppercase">{exp.subtitle}</p>
+              <p class="mt-4 text-sm leading-relaxed text-slate-600">{exp.highlight}</p>
+            </div>
+
+            <a
+              href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hi Nirvair Tour & Travels, please share details for the ${exp.title} experience.`)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-8 inline-flex items-center justify-center rounded-full bg-[#0F2942] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#15803D]"
+            >
+              Plan This Trip on WhatsApp
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <FaqSection title="Mountain Tour FAQs" faqs={experienceFaqs} />
+  </main>
+  <Footer />
+</Layout>

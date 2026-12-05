@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Testimonials from '../components/Testimonials.astro';
+import FaqSection from '../components/FaqSection.astro';
+import Footer from '../components/Footer.astro';
+
+const storyFaqs = [
+  {
+    q: 'Are these reviews from real Nirvair Tour & Travels customers?',
+    a: 'Yes, every story is from families, friend groups, and daily travellers who booked their journeys from our Jammu office or via WhatsApp.',
+  },
+  {
+    q: 'Can I speak with someone or visit the Jammu office before booking?',
+    a: 'Of course! Call +91 9906336494 / +91 7006445521 or visit us at Shop No. S-39, Trikuta Shopping Complex, B.C. Road, Jammu - 180001.',
+  },
+];
+---
+
+<Layout title="Customer Stories | Nirvair Tour & Travels Jammu">
+  <Navbar />
+  <main class="pt-20">
+    <Testimonials />
+    <FaqSection title="Booking & Trust FAQs" faqs={storyFaqs} />
+  </main>
+  <Footer />
+</Layout>

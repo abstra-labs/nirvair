@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import Footer from '../../components/Footer.astro';
+import { guides } from '../../data/guides';
+
+const guideFaqs = [
+  {
+    q: 'Can Nirvair Tour & Travels help us plan a custom route from these guides?',
+    a: 'Yes! Message us on WhatsApp at +91 9906336494 with your group size and preferred route, and we will tailor the itinerary for you.',
+  },
+];
+---
+
+<Layout
+  title="Travel Guides: Routes, Local Foods & Places | Nirvair Tour & Travels"
+  description="Explore road trip guides from Jammu to Kashmir, Leh-Ladakh, Himachal, Delhi, Chandigarh & Amritsar, plus local highway food stops."
+>
+  <Navbar />
+  <main class="pt-28 pb-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Travel &amp; Food Guides</span>
+        <h1 class="font-display mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+          Routes, Local Foods &amp; Mountain Places
+        </h1>
+        <p class="mt-4 text-base text-slate-600">
+          Practical, locally tested guides for travelling from Jammu across North India and the Himalayas.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {guides.map((g) => (
+          <a
+            href={`/guides/${g.slug}`}
+            class="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#0F2942]/40 hover:shadow-md"
+          >
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-md bg-sky-50 px-2.5 py-1 font-semibold text-[#0F2942]">{g.category}</span>
+                <span class="text-slate-500">{g.readTime}</span>
+              </div>
+              <h2 class="font-display mt-4 text-xl font-bold text-slate-900 group-hover:text-[#0F2942]">
+                {g.title}
+              </h2>
+              <p class="mt-2 text-sm leading-relaxed text-slate-600">{g.description}</p>
+            </div>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-[#0F2942] group-hover:text-[#E05A2B]">
+              Read Guide →
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <FaqSection title="Travel Guide FAQs" faqs={guideFaqs} />
+  </main>
+  <Footer />
+</Layout>

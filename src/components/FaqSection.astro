@@ -1,0 +1,67 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface Props {
+  title?: string;
+  faqs?: FaqItem[];
+}
+
+const defaultFaqs: FaqItem[] = [
+  {
+    q: 'Which daily routes does Nirvair Tour & Travels operate from Jammu?',
+    a: 'Nirvair Tour & Travels operates daily services from Jammu to Delhi, Chandigarh, and Amritsar. Whether you are travelling solo, with family, or in a group, you can book directly via WhatsApp or phone.',
+  },
+  {
+    q: 'Do you organize Kashmir, Leh-Ladakh, and Himachal tour packages for groups?',
+    a: 'Yes. We specialize in customized tour experiences to Kashmir (Srinagar, Gulmarg, Pahalgam), Leh-Ladakh (Nubra, Pangong, Kargil), and Himachal Pradesh (Manali, Dharamshala, Dalhousie) for couples, families, and large groups.',
+  },
+  {
+    q: 'How do I book a trip or get a quick quote?',
+    a: 'Message +91 9906336494 on WhatsApp with your route, travel dates, and number of people, or call +91 7006445521. You can also visit us at Shop No. S-39, Trikuta Shopping Complex, B.C. Road, Jammu - 180001.',
+  },
+];
+
+const { title = 'Frequently Asked Questions', faqs = defaultFaqs } = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<section id="faq" class="py-14 sm:py-20">
+  <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+    <div data-reveal class="mb-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#0F2942]/70">Good to Know</span>
+      <h2 class="font-display mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+        {title}
+      </h2>
+    </div>
+
+    <div class="divide-y divide-slate-200/80 rounded-2xl border border-slate-200/80 bg-white/90 px-6 shadow-sm backdrop-blur-sm">
+      {faqs.map((faq) => (
+        <details class="group py-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-base font-bold text-slate-900 sm:text-lg">
+            <span>{faq.q}</span>
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-transform group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 pr-8">{faq.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</section>
