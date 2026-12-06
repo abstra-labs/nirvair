@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 
 interface Props {
   title?: string;
@@ -77,6 +78,7 @@ const localBusinessSchema = {
   </head>
   <body class="text-slate-900 antialiased selection:bg-sky-200 selection:text-slate-900">
     <slot />
+    <Analytics />
 
     <script>
       const observer = new IntersectionObserver(
